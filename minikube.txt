@@ -1,0 +1,177 @@
+➜  ~ minikube start
+😄  minikube v1.37.0 on Ubuntu 24.04 (amd64)
+✨  Using the docker driver based on existing profile
+👍  Starting "minikube" primary control-plane node in "minikube" cluster
+🚜  Pulling base image v0.0.48 ...
+🔄  Restarting existing docker container for "minikube" ...
+🐳  Preparing Kubernetes v1.34.0 on Docker 28.4.0 ...
+🔎  Verifying Kubernetes components...
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Enabled addons: default-storageclass, storage-provisioner
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+
+
+➜  ~ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+➜  ~ kubectl get pods
+No resources found in default namespace.
+
+
+➜  ~ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   11m   v1.34.0
+
+
+
+➜  ~ minikube dashboard
+🔌  Enabling dashboard ...
+    ▪ Using image docker.io/kubernetesui/dashboard:v2.7.0
+    ▪ Using image docker.io/kubernetesui/metrics-scraper:v1.0.8
+💡  Some dashboard features require the metrics-server addon. To enable all features please run:
+
+        minikube addons enable metrics-server
+
+🤔  Verifying dashboard health ...
+🚀  Launching proxy ...
+🤔  Verifying proxy health ...
+🎉  Opening http://127.0.0.1:42379/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/ in your default browser...
+👉  http://127.0.0.1:42379/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
+
+
+
+➜  ~ minikube docker-env
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://127.0.0.1:41554"
+export DOCKER_CERT_PATH="/home/arsh/.minikube/certs"
+export MINIKUBE_ACTIVE_DOCKERD="minikube"
+
+# To point your shell to minikube's docker-daemon, run:
+# eval $(minikube -p minikube docker-env)
+
+
+
+➜  ~ docker container ls
+CONTAINER ID   IMAGE                                 COMMAND                  CREATED          STATUS         PORTS                                                                                                                                  NAMES
+d6ed41f018a8   gcr.io/k8s-minikube/kicbase:v0.0.48   "/usr/local/bin/entr…"   15 minutes ago   Up 5 minutes   127.0.0.1:41558->22/tcp, 127.0.0.1:41554->2376/tcp, 127.0.0.1:41557->5000/tcp, 127.0.0.1:41556->8443/tcp, 127.0.0.1:41555->32443/tcp   minikube
+
+
+
+➜  ~ minikube ssh
+docker@minikube:~$ docker ps
+CONTAINER ID   IMAGE                          COMMAND                  CREATED         STATUS         PORTS     NAMES
+1320af7bbcd0   kubernetesui/metrics-scraper   "/metrics-sidecar"       3 minutes ago   Up 3 minutes             k8s_dashboard-metrics-scraper_dashboard-metrics-scraper-77bf4d6c4c-c7525_kubernetes-dashboard_b41191d6-5702-4545-8888-bd5bc1125745_0
+6afcc3c618e8   kubernetesui/dashboard         "/dashboard --insecu…"   3 minutes ago   Up 3 minutes             k8s_kubernetes-dashboard_kubernetes-dashboard-855c9754f9-hxx64_kubernetes-dashboard_339ecb2e-da58-4692-86f8-fbacf0e3d12b_0
+aca74d5292b7   registry.k8s.io/pause:3.10.1   "/pause"                 3 minutes ago   Up 4 minutes             k8s_POD_kubernetes-dashboard-855c9754f9-hxx64_kubernetes-dashboard_339ecb2e-da58-4692-86f8-fbacf0e3d12b_0
+38a1b3bcbea0   registry.k8s.io/pause:3.10.1   "/pause"                 4 minutes ago   Up 4 minutes             k8s_POD_dashboard-metrics-scraper-77bf4d6c4c-c7525_kubernetes-dashboard_b41191d6-5702-4545-8888-bd5bc1125745_0
+099cb44c94ca   6e38f40d628d                   "/storage-provisioner"   5 minutes ago   Up 5 minutes             k8s_storage-provisioner_storage-provisioner_kube-system_6b21e1e4-0a65-4fa1-ba6a-a648f58a4e84_5
+4e9657a1b9ad   52546a367cc9                   "/coredns -conf /etc…"   6 minutes ago   Up 6 minutes             k8s_coredns_coredns-66bc5c9577-8rx8g_kube-system_7450e70d-c50a-43ae-8d03-11b7f3a123ee_2
+78e57c756733   df0860106674                   "/usr/local/bin/kube…"   6 minutes ago   Up 6 minutes             k8s_kube-proxy_kube-proxy-kjh8p_kube-system_57b35e6e-a71f-4e55-b6c7-4b196f0e5a6b_2
+2c9ca383ab10   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_coredns-66bc5c9577-8rx8g_kube-system_7450e70d-c50a-43ae-8d03-11b7f3a123ee_2
+53e938e2ec6b   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_storage-provisioner_kube-system_6b21e1e4-0a65-4fa1-ba6a-a648f58a4e84_3
+3c68d2ec74e1   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_kube-proxy-kjh8p_kube-system_57b35e6e-a71f-4e55-b6c7-4b196f0e5a6b_2
+1ce0f089c1be   46169d968e92                   "kube-scheduler --au…"   6 minutes ago   Up 6 minutes             k8s_kube-scheduler_kube-scheduler-minikube_kube-system_dc6cf0a7bcb54d1f95cecc4d7b6b7d67_2
+63e4c1d94a0b   a0af72f2ec6d                   "kube-controller-man…"   6 minutes ago   Up 6 minutes             k8s_kube-controller-manager_kube-controller-manager-minikube_kube-system_3b51c8241e224d47681cce32ea99b407_2
+0f972ffb31e6   90550c43ad2b                   "kube-apiserver --ad…"   6 minutes ago   Up 6 minutes             k8s_kube-apiserver_kube-apiserver-minikube_kube-system_8312b4cdc4b705c0e12f63794469cfad_2
+40a6a7dc2ed8   5f1f5298c888                   "etcd --advertise-cl…"   6 minutes ago   Up 6 minutes             k8s_etcd_etcd-minikube_kube-system_e3a36fac0ae701bc11fad0a6716eec2c_2
+e0081e089781   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_kube-scheduler-minikube_kube-system_dc6cf0a7bcb54d1f95cecc4d7b6b7d67_2
+5373ef5483d3   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_kube-controller-manager-minikube_kube-system_3b51c8241e224d47681cce32ea99b407_2
+fd2159384092   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_kube-apiserver-minikube_kube-system_8312b4cdc4b705c0e12f63794469cfad_2
+6b93984bb094   registry.k8s.io/pause:3.10.1   "/pause"                 6 minutes ago   Up 6 minutes             k8s_POD_etcd-minikube_kube-system_e3a36fac0ae701bc11fad0a6716eec2c_2
+docker@minikube:~$
+
+
+➜  ~ kubectl get pods
+No resources found in default namespace.
+
+
+➜  ~ kubectl config
+Modify kubeconfig files using subcommands like "kubectl config set current-context my-context".
+
+ The loading order follows these rules:
+
+  1.  If the --kubeconfig flag is set, then only that file is loaded. The flag may only be set once and no merging takes
+place.
+  2.  If $KUBECONFIG environment variable is set, then it is used as a list of paths (normal path delimiting rules for
+your system). These paths are merged. When a value is modified, it is modified in the file that defines the stanza. When
+a value is created, it is created in the first file that exists. If no files in the chain exist, then it creates the
+last file in the list.
+  3.  Otherwise, ${HOME}/.kube/config is used and no merging takes place.
+
+Available Commands:
+  current-context   Display the current-context
+  delete-cluster    Delete the specified cluster from the kubeconfig
+  delete-context    Delete the specified context from the kubeconfig
+  delete-user       Delete the specified user from the kubeconfig
+  get-clusters      Display clusters defined in the kubeconfig
+  get-contexts      Describe one or many contexts
+  get-users         Display users defined in the kubeconfig
+  rename-context    Rename a context from the kubeconfig file
+  set               Set an individual value in a kubeconfig file
+  set-cluster       Set a cluster entry in kubeconfig
+  set-context       Set a context entry in kubeconfig
+  set-credentials   Set a user entry in kubeconfig
+  unset             Unset an individual value in a kubeconfig file
+  use-context       Set the current-context in a kubeconfig file
+  view              Display merged kubeconfig settings or a specified kubeconfig file
+
+Usage:
+  kubectl config SUBCOMMAND [options]
+
+Use "kubectl config <command> --help" for more information about a given command.
+Use "kubectl options" for a list of global command-line options (applies to all commands).
+
+
+➜  ~ kubectl config view
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority: /home/arsh/.minikube/ca.crt
+    extensions:
+    - extension:
+        last-update: Wed, 08 Oct 2025 11:20:40 UTC
+        provider: minikube.sigs.k8s.io
+        version: v1.37.0
+      name: cluster_info
+    server: https://127.0.0.1:41556
+  name: minikube
+contexts:
+- context:
+    cluster: minikube
+    extensions:
+    - extension:
+        last-update: Wed, 08 Oct 2025 11:20:40 UTC
+        provider: minikube.sigs.k8s.io
+        version: v1.37.0
+      name: context_info
+    namespace: default
+    user: minikube
+  name: minikube
+current-context: minikube
+kind: Config
+users:
+- name: minikube
+  user:
+    client-certificate: /home/arsh/.minikube/profiles/minikube/client.crt
+    client-key: /home/arsh/.minikube/profiles/minikube/client.key
+
+
+➜  ~ kubectl config current-context
+minikube
+
+
+➜  ~ kubectl get all
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   17m
+
+
+➜  ~ kubectl get deployment
+No resources found in default namespace.
+
+

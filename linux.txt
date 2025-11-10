@@ -1,0 +1,826 @@
+# Tell me where the item is
+where python3 
+
+
+# Create a directory
+mkdir folder
+
+
+# Change directory
+cd folder
+
+
+# Go back from directory
+cd ..
+
+# Environment Variables
+named values that are used to change how these command and process are working (any instance running of a command is known as process)
+
+
+# Display Something
+echo
+
+for ex: 
+echo $PATH
+
+arsh@DESKTOP-20B117F:~$ echo $PATH
+/usr/lib/jvm/java-21-openjdk-amd64/bin/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/WindowsApps/MicrosoftCorporationII.WindowsSubsystemForLinux_2.4.13.0_x64__8wekyb3d8bbwe:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/PuTTY/:/mnt/c/Users/DR101/AppData/Local/Programs/cursor/resources/app/bin:/mnt/c/Program Files/dotnet/:/mnt/c/Users/DR101/AppData/Local/Programs/Python/Python312/Scripts/:/mnt/c/Users/DR101/AppData/Local/Programs/Python/Python312/:/mnt/c/Users/DR101/AppData/Local/Programs/Python/Launcher/:/mnt/c/Users/DR101/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/DR101/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/MinGW/bin:/snap/bin
+
+#############################################
+every single path is seprated by a colon ....
+#############################################
+
+
+# Show me all the hidden files and directories
+ls -a
+
+arsh@DESKTOP-20B117F:~$ ls -a
+.              .cache      .landscape   .mysql_history             .vscode-remote-containers  lco_films_query.sql
+..             .config     .lesshst     .profile                   .vscode-server             projects
+.bash_history  .dotnet     .local       .python_history            .wget-hsts                 spring
+.bash_logout   .gitconfig  .m2          .sts4                      demo
+.bashrc        .gradle     .motd_shown  .sudo_as_admin_successful  java-journey
+
+#############################################
+-a : means show me all the hidden files
+hidden files are those that starts with a dot
+for ex : .xyz, .vscode etc.
+#############################################
+
+
+# Displays the data
+cat 
+
+arsh@DESKTOP-20B117F:~$ cat .bashrc
+# ~/.bashrc: executed by bash(1) for non-login shells.
+# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
+# for examples
+
+# If not running interactively, don't do anything
+case $- in
+    *i*) ;;
+      *) return;;
+
+
+# Export the data
+export MY_PATH="the name you want to give"
+
+
+# Present working directory
+➜  ~ pwd
+/home/arsh
+
+
+# More information
+➜  ~ ls -l
+total 16
+drwxr-xr-x  6 arsh arsh 4096 Oct  7 05:25 demo
+drwxr-xr-x 10 arsh arsh 4096 Sep 30 12:29 java-journey
+-rwxr-xr-x  1 arsh arsh    0 Sep  4 04:41 lco_films_query.sq
+
+
+# Full details for hidden files too.
+➜  ~ ls -al
+total 356
+drwxr-x--- 17 arsh arsh   4096 Oct  7 05:43 .
+drwxr-xr-x  3 root root   4096 Aug  4 05:26 ..
+-rw-------  1 arsh arsh   9837 Oct  7 05:23 .bash_history
+-rw-r--r--  1 arsh arsh    220 Aug  4 05:26 .bash_logout
+-rw-r--r--  1 arsh arsh   3867 Aug 22 05:41 .bashrc
+
+
+# Show all the files even in subdirectories
+➜  ~ ls -r
+
+
+
+# Concatenate
+# used to list all the contents that are available in the file
+cat
+
+# Create a file
+cat > Hello
+
+➜  lin_learn cat > two.txt
+I am a teacher.
+^C
+➜  lin_learn cat two.txt
+I am a teacher.
+➜  lin_learn cat > file.txt
+Hi my name is Arsh Singhal
+^C
+➜  lin_learn cat file.txt two.txt > total.txt
+########## if you want to merge the contents of two or more files and store it in a new file....
+➜  lin_learn cat total.txt
+Hi my name is Arsh Singhal
+I am a teacher.
+➜  lin_learn cat file.txt two.txt
+########## if you want to merge the contents of two or more files ....
+Hi my name is Arsh Singhal
+I am a teacher.
+
+
+# man command
+man
+
+for ex:
+man echo
+
+ECHO(1)                                             User Commands                                             ECHO(1)
+
+NAME
+       echo - display a line of text
+
+SYNOPSIS
+       echo [SHORT-OPTION]... [STRING]...
+       echo LONG-OPTION
+
+DESCRIPTION
+       Echo the STRING(s) to standard output.
+
+       -n     do not output the trailing newline
+
+       -e     enable interpretation of backslash escapes
+
+       -E     disable interpretation of backslash escapes (default)
+
+
+
+
+# Translate
+tr
+
+# Redirection
+>
+Used to redirect the output 
+for ex: redirect the output to a new file
+
+# Pipe
+|
+output for the first command is going to act as the input for second command
+
+for ex : translate all lower letters to upper case
+➜ cat file.txt | tr a-z A-Z > upper.txt
+➜ cat upper.txt
+HELLO WORLD
+➜ cat file.txt
+Hello world
+
+
+cat file.txt | tr a-z A-Z > upper.txt
+what this line means is take the file.txt translate all the lower case character a-z to upper case A-Z and store it in upper.txt file.
+
+
+
+
+➜  lin_learn ls
+file.txt  total.txt  two.txt  upper.txt
+➜  lin_learn mkdir test
+➜  lin_learn mkdir random/hello
+mkdir: cannot create directory ‘random/hello’: No such file or directory
+➜  lin_learn mkdir random
+➜  lin_learn mkdir random/hello
+➜  lin_learn mkdir random/hello/inside_hello
+➜  lin_learn mkdir -p random/middle/hello
+➜  lin_learn touch names.txt
+➜  lin_learn touch test/house.txt
+➜  lin_learn open .
+zsh: command not found: open
+➜  lin_learn        
+
+➜  lin_learn cp file.txt copy_file.txt
+➜  lin_learn echo "Hello world" > file.txt
+➜  lin_learn cp file.txt copy_file.txt
+➜  lin_learn cat copy_file.txt
+Hello world
+➜  lin_learn man mv
+➜  lin_learn names.txt random
+zsh: command not found: names.txt
+➜  lin_learn mv names.txt random
+➜  lin_learn mv file.txt newName.txt
+➜  lin_learn cd random
+➜  random echo I am in names.txt > names.txt
+➜  random cat names.txt
+I am in names.txt
+➜  random mv names.txt ../newNames.txt
+➜  random cls
+zsh: command not found: cls
+➜  random ls
+hello  middle
+➜  random cd ..
+➜  lin_learn ls
+copy_file.txt  newName.txt  newNames.txt  random  test  total.txt  two.txt  upper.txt
+➜  lin_learn cat newNames.txt
+I am in names.txt
+➜  lin_learn rm copy_file.txt
+➜  lin_learn man cp
+➜  lin_learn
+➜  lin_learn cp -R test random
+➜  lin_learn mv test renamedTest
+➜  lin_learn mv renamedTest random
+➜  lin_learn mv random/renamedTest .
+➜  lin_learn rm -R renamedTest/
+➜  lin_learn      
+
+
+# Disk space usage
+df
+➜  ~ df
+Filesystem      1K-blocks      Used Available Use% Mounted on
+none              4019800         0   4019800   0% /usr/lib/modules/5.15.167.4-microsoft-standard-WSL2
+none              4019800         4   4019796   1% /mnt/wsl
+drivers         209091856 105592840 103499016  51% /usr/lib/wsl/drivers
+/dev/sdc       1055762868   7261236 994798160   1% /
+none              4019800        76   4019724   1% /mnt/wslg
+none              4019800         0   4019800   0% /usr/lib/wsl/lib
+rootfs            4016308      2372   4013936   1% /init
+none              4019800       504   4019296   1% /run
+none              4019800         0   4019800   0% /run/lock
+none              4019800         0   4019800   0% /run/shm
+tmpfs                4096         0      4096   0% /sys/fs/cgroup
+none              4019800        76   4019724   1% /mnt/wslg/versions.txt
+none              4019800        76   4019724   1% /mnt/wslg/doc
+C:\             209091856 105592840 103499016  51% /mnt/c
+F:\             278465532   3535564 274929968   2% /mnt/f
+tmpfs              803960        16    803944   1% /run/user/1000
+
+
+
+# Disk usage statistics
+du
+➜  lin_learn du
+4       ./random/test
+4       ./random/middle/hello
+8       ./random/middle
+4       ./random/hello/inside_hello
+8       ./random/hello
+24      ./random
+48      .
+
+
+➜  lin_learn du -h
+4.0K    ./random/test
+4.0K    ./random/middle/hello
+8.0K    ./random/middle
+4.0K    ./random/hello/inside_hello
+8.0K    ./random/hello
+24K     ./random
+48K     .
+
+
+# head command
+used to view the first few lines of any file
+➜  lin_learn cat total.txt
+Hi my name is Arsh Singhal
+I am a teacher.
+apporv
+rahul
+karan
+arpit
+comm
+direc
+lens
+sea
+batle
+phone
+arsh
+mummy papa
+➜  lin_learn head total.txt
+Hi my name is Arsh Singhal
+I am a teacher.
+apporv
+rahul
+karan
+arpit
+comm
+direc
+lens
+sea
+➜  lin_learn head -n 4 total.txt
+Hi my name is Arsh Singhal
+I am a teacher.
+apporv
+rahul
+➜  lin_learn    
+
+
+# tail command
+display the last few lines from behind
+
+➜  lin_learn tail -n 4 total.txt
+batle
+phone
+arsh
+mummy papa
+➜  lin_learn     
+
+
+
+➜  lin_learn diff total.txt two.txt
+1d0
+< Hi my name is Arsh Singhal
+3,14d1
+< apporv
+< rahul
+< karan
+< arpit
+< comm
+< direc
+< lens
+< sea
+< batle
+< phone
+< arsh
+< mummy papa
+
+
+
+➜  lin_learn find .
+.
+./newName.txt
+./random
+./random/test
+./random/test/house.txt
+./random/middle
+./random/middle/hello
+./random/hello
+./random/hello/inside_hello
+./upper.txt
+./newNames.txt
+./total.txt
+./two.txt
+
+
+# if you just to find the folders only not files set -type flag to d
+➜  lin_learn find . -type d
+.
+./random
+./random/test
+./random/middle
+./random/middle/hello
+./random/hello
+./random/hello/inside_hello
+
+
+# if you just to find the files not folders set to f flag
+➜  lin_learn find . -type f
+./newName.txt
+./random/test/house.txt
+./upper.txt
+./newNames.txt
+./total.txt
+./two.txt
+
+                                                                                                     
+➜ find . -type f -name "two.txt"
+./two.txt
+
+
+➜  lin_learn find . -type f -name "*.txt"
+./newName.txt
+./random/test/house.txt
+./upper.txt
+./newNames.txt
+./total.txt
+./two.txt
+
+
+# without case sensitive
+➜  lin_learn find . -type f -iname "*.txt"
+./newName.txt
+./random/test/house.txt
+./upper.txt
+./newNames.txt
+./total.txt
+./two.txt
+
+# show me the files that are modified less than 20 minutes ago
+➜  lin_learn find . -type f -mmin -20
+./random/test/house.txt
+./total.txt
+
+
+# show me the files that are modified more than 15 minutes ago
+➜  lin_learn find . -type f -mmin +15
+./newName.txt
+./random/test/house.txt
+./upper.txt
+./newNames.txt
+./two.txt
+
+
+➜  lin_learn find . -type f -mmin +2 -mmin -10
+
+
+➜  lin_learn find . -type f -mtime -10
+./newName.txt
+./random/test/house.txt
+./upper.txt
+./newNames.txt
+./total.txt
+./two.txt
+
+
+➜  lin_learn find . -size +1k
+.
+./random
+./random/test
+./random/middle
+./random/middle/hello
+./random/hello
+./random/hello/inside_hello
+➜  lin_learn find . -empty
+./random/test/house.txt
+./random/middle/hello
+./random/hello/inside_hello
+➜  lin_learn   
+
+
+Find all the files that have permission read, write, execute
+➜  find . -perm 777
+
+Read 
+Write
+Execute
+
+
+➜  lin_learn ls -l upper.txt
+-rw-r--r-- 1 arsh arsh 12 Oct  7 06:12 upper.txt
+
+
+rw : read write 	=> User
+r : read		=> group
+r : read		=> others
+
+
+➜  lin_learn chmod u=rwx,g=rx,o=r upper.txt
+➜  lin_learn ls -l upper.txt
+-rwxr-xr-- 1 arsh arsh 12 Oct  7 06:12 upper.txt
+
+
+➜  lin_learn chmod 777 upper.txt
+➜  lin_learn ls -l upper.txt
+-rwxrwxrwx 1 arsh arsh 12 Oct  7 06:12 upper.txt
+
+
+4 -> read
+2 -> write
+1 -> execute
+0 -> no permission
+
+➜  lin_learn chmod 577 upper.txt
+➜  lin_learn ls -l upper.txt
+-r-xrwxrwx 1 arsh arsh 12 Oct  7 06:12 upper.txt
+
+➜  lin_learn chmod 500 upper.txt
+➜  lin_learn ls -l upper.txt
+-r-x------ 1 arsh arsh 12 Oct  7 06:12 upper.txt
+
+
+➜  lin_learn ls -l
+total 24
+-rw-r--r-- 1 arsh arsh   12 Oct  7 06:24 newName.txt
+-rw-r--r-- 1 arsh arsh   18 Oct  7 06:27 newNames.txt
+drwxr-xr-x 5 arsh arsh 4096 Oct  7 06:31 random
+-rw-r--r-- 1 arsh arsh  116 Oct  7 06:41 total.txt
+-rw-r--r-- 1 arsh arsh   16 Oct  7 06:06 two.txt
+-r-x------ 1 arsh arsh   12 Oct  7 06:12 upper.txt
+
+➜  lin_learn whoami
+arsh
+
+
+# change owner
+chown
+
+➜  lin_learn chown upper.txt
+chown: missing operand after ‘upper.txt’
+Try 'chown --help' for more information.
+
+➜  lin_learn sudo chown root upper.txt
+[sudo] password for arsh:
+
+➜  lin_learn ls -l
+total 24
+-rw-r--r-- 1 arsh arsh   12 Oct  7 06:24 newName.txt
+-rw-r--r-- 1 arsh arsh   18 Oct  7 06:27 newNames.txt
+drwxr-xr-x 5 arsh arsh 4096 Oct  7 06:31 random
+-rw-r--r-- 1 arsh arsh  116 Oct  7 06:41 total.txt
+-rw-r--r-- 1 arsh arsh   16 Oct  7 06:06 two.txt
+-r-x------ 1 root arsh   12 Oct  7 06:12 upper.txt
+
+➜  lin_learn cat upper.txt
+cat: upper.txt: Permission denied
+
+➜  lin_learn sudo cat upper.txt
+HELLO WORLD
+
+➜  lin_learn sudo whoami
+root
+
+➜  lin_learn sudo chmod 777 upper.txt
+➜  lin_learn find . -perm 777
+./upper.txt
+
+➜  lin_learn find . -type f -name "*.txt" -exec rm -rf {} + 
+# all the files will be deleted from my system if I run the selected chaining command will delete all the selected files.
+
+
+# grep 
+Global regular expression print
+it allows us to search from some text
+
+➜ grep "Kunal" names.txt
+
+➜ grep "Arsh" names.txt
+
+➜ grep "arsh" names.txt
+arsh
+
+➜  lin_learn grep "arsh" names.txt
+arsh
+➜  lin_learn vi names.txt
+➜  lin_learn grep -w "arsh" names.txt
+arsh singhal
+➜  lin_learn grep "arsh" names.txt
+arsh singhal
+➜  lin_learn grep "arsh s" names.txt
+arsh Singhal
+➜  lin_learn grep "arsh s" names.txt
+arsh singhal
+➜  lin_learn grep -i "ARSH" names.txt
+arsh singhal
+➜  lin_learn grep "ARSH" names.txt
+➜  lin_learn grep -n "arsh" names.txt
+➜  lin_learn grep -n "arsh" names.txt
+6:arsh singhal
+➜  lin_learn grep -win "makra" ./*.txt
+./names.txt:4:makra
+➜  lin_learn grep -rwin "makra" .
+./names.txt:4:makra
+➜  lin_learn grep -wirl "arsh" .
+./names.txt
+➜  lin_learn grep -wirc "arsh" .
+./names.txt:1
+./surnames.txt:0
+./companies.txt:0
+
+
+➜  lin_learn history | grep "ls"
+    6  ls
+    7  ls -a
+    8  ls
+    9  ls -a
+   11  ls -a
+   12  ls
+   13  ls -a
+   24  ls
+   25  ls -a
+   26  ls
+   27  ls 0l
+   28  ls -l
+   30  ls -l
+   31  ls -al
+   37  ls
+
+➜  lin_learn history | grep "ls -l"
+   28  ls -l
+   30  ls -l
+  185  ls -l upper.txt
+  187  ls -l upper.txt
+
+
+Cursor shortcuts
+Ctrl + A	=> Make the cursor move to the first
+Ctrl + E	=> Make the cursor move to the end
+Ctrl + K	=> Remove everything after where cursor is blinking recenty
+Ctrl + U	=> Remove everything in terminal
+
+
+➜  lin_learn git add .; git commit -m "Message"; git push origin main
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+
+
+➜  lin_learn sort -r companies.txt
+windosho
+shark
+
+➜  lin_learn cat companies.txt
+cvio
+fale
+
+➜  lin_learn sort -f companies.txt
+amazon
+class
+
+➜  lin_learn sort -n companies.txt
+amazon
+class
+cvio
+
+
+
+
+➜ top
+top - 08:23:11 up  4:08,  1 user,  load average: 0.09, 0.11, 0.10
+Tasks:  54 total,   1 running,  53 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.7 us,  0.3 sy,  0.0 ni, 99.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7851.2 total,   3741.6 free,   3872.8 used,    504.0 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   3978.4 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    787 arsh      20   0   53.1g 846964  63836 S   2.0  10.5   2:55.12 node
+    243 mysql     20   0 2910836 425808  36864 S   0.7   5.3   1:26.83 mysqld
+    712 arsh      20   0   11.3g 125348  51080 S   0.3   1.6   0:12.07 node
+
+➜  lin_learn uname
+Linux
+
+
+➜  lin_learn zip files.zip companies.txt
+zsh: command not found: zip
+
+# Obtain the DNS Name
+➜  lin_learn hostname
+DESKTOP-20B117F
+
+➜  lin_learn hostname -i
+127.0.1.1
+
+
+➜  lin_learn useradd Shubham
+
+➜  lin_learn userdel Shubham
+
+
+
+➜  lin_learn uname
+Linux
+➜  lin_learn uname -o
+GNU/Linux
+➜  lin_learn uname -a
+Linux DESKTOP-20B117F 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+➜  lin_learn uname -r
+5.15.167.4-microsoft-standard-WSL2
+➜  lin_learn cd
+➜  ~ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.2 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.2 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+➜  ~ lscpu
+Architecture:             x86_64
+  CPU op-mode(s):         32-bit, 64-bit
+  Address sizes:          39 bits physical, 48 bits virtual
+  Byte Order:             Little Endian
+CPU(s):                   12
+  On-line CPU(s) list:    0-11
+Vendor ID:                GenuineIntel
+  Model name:             12th Gen Intel(R) Core(TM) i5-12400F
+    CPU family:           6
+    Model:                151
+    Thread(s) per core:   2
+    Core(s) per socket:   6
+    Socket(s):            1
+    Stepping:             5
+    BogoMIPS:             4991.99
+    Flags:                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse s
+                          se2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_r
+                          eliable nonstop_tsc cpuid pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movb
+                          e popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch inv
+                          pcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi ept vpid ept_ad fsgsbase tsc_ad
+                          just bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec x
+                          getbv1 xsaves avx_vnni umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear
+                           serialize arch_lbr flush_l1d arch_capabilities
+Virtualization features:
+  Virtualization:         VT-x
+  Hypervisor vendor:      Microsoft
+  Virtualization type:    full
+Caches (sum of all):
+  L1d:                    288 KiB (6 instances)
+  L1i:                    192 KiB (6 instances)
+  L2:                     7.5 MiB (6 instances)
+  L3:                     18 MiB (1 instance)
+Vulnerabilities:
+  Gather data sampling:   Not affected
+  Itlb multihit:          Not affected
+  L1tf:                   Not affected
+  Mds:                    Not affected
+  Meltdown:               Not affected
+  Mmio stale data:        Not affected
+  Reg file data sampling: Vulnerable: No microcode
+  Retbleed:               Mitigation; Enhanced IBRS
+  Spec rstack overflow:   Not affected
+  Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+  Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence;
+                           BHI BHI_DIS_S
+  Srbds:                  Not affected
+  Tsx async abort:        Not affected
+
+
+
+
+➜  ~ free
+               total        used        free      shared  buff/cache   available
+Mem:         8039604     3964580     3853836        3228      494892     4075024
+Swap:        2097152           0     2097152
+➜  ~ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.8Gi       3.7Gi       3.2Mi       483Mi       3.9Gi
+Swap:          2.0Gi          0B       2.0Gi
+➜  ~ vmstat
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 3854676   2396 492588    0    0   182   168  421    1  0  0 99  0  0  0
+➜  ~ vmstat -S m
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0   3953      2    504    0    0   182   168  422    1  0  0 99  0  0  0
+
+➜  ~ id
+uid=1000(arsh) gid=1000(arsh) groups=1000(arsh),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+➜  ~ id -g
+1000
+➜  ~ id -G
+1000 4 24 27 30 46 100
+➜  ~ id -r
+id: cannot print only names or real IDs in default format
+
+
+nslookup
+
+
+
+➜  lin_learn ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  21744 12912 ?        Ss   05:05   0:01 /sbin/init
+root           2  0.0  0.0   2776  1928 ?        Sl   05:05   0:00 /init
+root           7  0.0  0.0   2804   132 ?        Sl   05:05   0:00 plan9 --control-socket 7 --log-
+root          49  0.0  0.2 132360 19664 ?        S<s  05:05   0:02 /usr/lib/systemd/systemd-journa
+root          92  0.0  0.0  24036  5908 ?        Ss   05:05   0:00 /usr/lib/systemd/systemd-udevd
+systemd+     141  0.0  0.1  21452 11944 ?        Ss   05:05   0:00 /usr/lib/systemd/systemd-resolv
+systemd+     142  0.0  0.0  91020  6600 ?        Ssl  05:05   0:00 /usr/lib/systemd/systemd-timesy
+root         148  0.0  0.0   4236  2552 ?        Ss   05:05   0:00 /usr/sbin/cron -f -P
+message+     149  0.0  0.0   9540  5184 ?        Ss   05:05   0:00 @dbus-daemon --system --address
+root         157  0.0  0.1  17976  8292 ?        Ss   05:05   0:00 /usr/lib/systemd/systemd-logind
+root         160  0.0  0.2 1756096 18016 ?       Ssl  05:05   0:00 /usr/libexec/wsl-pro-service -v
+root         165  0.0  0.0   3160  1100 hvc0     Ss+  05:05   0:00 /sbin/agetty -o -p -- \u --nocl
+syslog       188  0.0  0.0 222508  7100 ?        Ssl  05:05   0:00 /usr/sbin/rsyslogd -n -iNONE
+root         190  0.0  0.0   3116  1188 tty1     Ss+  05:05   0:00 /sbin/agetty -o -p -- \u --nocl
+root         196  0.0  0.2 107008 22516 ?        Ssl  05:05   0:00 /usr/bin/python3 /usr/share/una
+mysql        243  0.7  5.2 2910836 425808 ?      Ssl  05:05   1:42 /usr/sbin/mysqld
+root         338  0.0  0.0   6684  4692 pts/1    Ss   05:05   0:00 /bin/login -f
+arsh         406  0.0  0.1  20256 11500 ?        Ss   05:05   0:00 /usr/lib/systemd/systemd --user
+arsh         407  0.0  0.0  21140  1720 ?        S    05:05   0:00 (sd-pam)
+
+
+
+
+➜  ~ echo "fist" && echo "second"
+fist
+second
+
+# only when first is completed second will work
+
+
+➜  ~ echo "first" || echo "second"
+first
+
+
+
+# Append operator
+➜  lin_learn echo "Hey" >> names.txt
+➜  lin_learn cat names.txt
+kunal
+mark
+approv
+makra
+kare
+arsh singhal
+shubham
+singha
+shubhamgak
+Hey
+
+
+
+
+
+
+
+
+
+
+
